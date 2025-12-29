@@ -12,7 +12,7 @@
     />
     <div class="type-filters">
       <button
-        :class="{ active: selectedType === '' }"
+        :class="{ active: selectedTypes.length == 0 }"
         @click="selectedType = ''"
       >
         Wszystkie
@@ -96,11 +96,6 @@ function toggleType(type) {
 </script>
 
 <style module>
-.header {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
 
 .header-img {
   width: 48px;
@@ -171,11 +166,27 @@ h1 {
   background-color: rgba(255,255,255,0.15);
 }
 
-.type-filters button.active {
-  border: 2.5px solid white;
-  box-shadow: 0 0 10px white;
-  color: white;
-  font-weight: 700;
-  text-shadow: 0 0 5px white;
+</style>
+<style scoped>
+.header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.type-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0 0.5rem;
+  background-color: #222;
+  border-radius: 0.5rem;
+  user-select: none;
+  button.active {
+    border: 2.5px solid white;
+    box-shadow: 0 0 10px white;
+    color: white;
+    font-weight: 700;
+    text-shadow: 0 0 5px white;
+  }
 }
 </style>
